@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天文沙龙招新啦 · 昴星团</title>
+<style>
+  *,
+  *::before,
+  *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #0e2438;
+    --ink-soft: #3a5670;
+    --blue: #1e3a5f;
+    --accent: #3b7cbf;
+    --accent-soft: #e8f0fa;
+    --accent-glow: #8bb9e0;
+    --gold: #e6b800;
+    --gold-soft: #ffd966;
+    --paper: #ffffff;
+    --border-light: rgba(59, 124, 191, 0.2);
+    --shadow-sm: 0 6px 18px rgba(12, 40, 72, 0.08);
+    --shadow-md: 0 16px 34px rgba(12, 40, 72, 0.14);
+    --radius-xl: 30px;
+    --radius-lg: 22px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+  }
+
+  body {
+    font-family: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: #071322;
+    background-image:
+      radial-gradient(ellipse 70% 50% at 15% 0%, rgba(59, 124, 191, 0.30), transparent 62%),
+      radial-gradient(ellipse 50% 42% at 92% 6%, rgba(230, 184, 0, 0.16), transparent 60%),
+      radial-gradient(ellipse 90% 60% at 50% 112%, rgba(30, 58, 95, 0.65), transparent 66%),
+      linear-gradient(160deg, #071322 0%, #0f2a43 55%, #0a1c2e 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+    line-height: 1.75;
+    min-height: 100vh;
+    padding: 1rem 0.75rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (max-width: 768px) {
+    body { background-attachment: scroll; }
+  }
+
+  .page-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 720px;
+    padding: 1.5rem 1.15rem 2rem;
+    background: var(--paper);
+    border-radius: var(--radius-xl);
+    border: 1px solid rgba(139, 185, 224, 0.22);
+    box-shadow:
+      0 30px 60px -18px rgba(0, 0, 0, 0.68),
+      0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+  }
+
+  /* ==================== 品牌区（垂直居中） ==================== */
+  .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .brand-logo-wrap {
+    position: relative;
+    flex: 0 0 auto;
+    width: 72px;
+    height: 72px;
+    display: grid;
+    place-items: center;
+  }
+
+  .brand-logo-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(230, 184, 0, 0.55);
+    animation: ringSpin 26s linear infinite;
+  }
+
+  .brand-logo {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: contain;
+    background: #fff;
+    box-shadow:
+      0 0 0 2px rgba(255, 255, 255, 0.95),
+      0 0 0 3px rgba(59, 124, 191, 0.22),
+      0 8px 18px rgba(12, 40, 72, 0.22);
+  }
+
+  @keyframes ringSpin { to { transform: rotate(360deg); } }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .main-title {
+    position: relative;
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: 0.5px;
+    color: #0b2b4a;
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .main-title::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 80%;
+    max-width: 280px;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--accent), var(--gold), transparent);
+  }
+
+  .sub-title {
+    position: static;
+    display: block;
+    margin: 0 0 0.15rem;
+    padding: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--blue);
+    background: none;
+    border-radius: 0;
+  }
+
+  .sub-title::before,
+  .sub-title::after { display: none; }
+
+  .org-name {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
+
+  /* ==================== 正文 ==================== */
+  p {
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+    line-height: 1.8;
+    margin-bottom: 0.9rem;
+    text-align: justify;
+    letter-spacing: 0.2px;
+  }
+
+  .lead {
+    padding: 1.1rem 1.15rem;
+    margin-bottom: 1.5rem;
+    border-radius: var(--radius-md);
+    border-left: 5px solid var(--accent);
+    background: linear-gradient(135deg, #eef6ff, #e2eefc);
+    box-shadow: var(--shadow-sm);
+    color: #12314a;
+    font-size: 0.96rem;
+    line-height: 1.85;
+  }
+
+  /* ==================== 小标题 ==================== */
+  h2 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1.9rem 0 0.55rem;
+    padding: 0.15rem 0 0.15rem 0.85rem;
+    font-size: 1.12rem;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: 0.3px;
+    color: #0c2b46;
+    border-radius: 0 0.6rem 0.6rem 0;
+    background: linear-gradient(90deg, rgba(59, 124, 191, 0.075), rgba(59, 124, 191, 0) 72%);
+  }
+
+  h2::before {
+    content: "✦";
+    flex-shrink: 0;
+    font-size: 1.15rem;
+    line-height: 1;
+    color: var(--accent);
+    text-shadow: 0 0 8px rgba(230, 184, 0, 0.35);
+  }
+
+  h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.14em;
+    bottom: 0.14em;
+    width: 4px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--gold), var(--accent));
+    box-shadow: 0 0 8px rgba(230, 184, 0, 0.35);
+    pointer-events: none;
+  }
+
+  h2 + p { margin-top: 0.35rem; padding-left: 0.85rem; }
+
+  /* ==================== 收费标准 ==================== */
+  .fee-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 2rem 0 0.85rem;
+    padding-bottom: 5px;
+    font-size: 1.22rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #0b2b4a;
+    border-bottom: 3px solid var(--accent-glow);
+  }
+
+  .fee-label::after {
+    content: "⭐";
+    font-size: 1.05rem;
+    color: var(--gold);
+  }
+
+  /* ==================== 表格（自适应，无横向滑动） ==================== */
+  .table-wrap {
+    width: 100%;
+    margin: 1rem 0 1.7rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    background: #fff;
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+  }
+
+  table tr > td:nth-child(1) { width: 26%; }
+  table tr > td:nth-child(2) { width: 42%; }
+  table tr > td:nth-child(3) { width: 32%; }
+
+  th, td {
+    padding: 0.75rem 0.55rem;
+    vertical-align: middle;
+    border: none;
+    font-size: 0.85rem;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  table tr:first-child td,
+  table tr:first-child th {
+    background: linear-gradient(180deg, #24466f, var(--blue));
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.88rem;
+    letter-spacing: 0.4px;
+    text-align: center;
+    border-bottom: 3px solid var(--gold);
+    padding: 0.75rem 0.5rem;
+  }
+
+  /* 所有数据行统一居中（表头已单独居中） */
+  table tr:not(:first-child) td {
+    background: #fff;
+    text-align: center;
+    border-bottom: 1px solid #e8eff7;
+  }
+
+  /* 只负责斑马纹底色，不再重复 text-align */
+  table tr:not(:first-child):nth-child(even) td {
+    background: #f7fbff;
+  }
+
+  table tr:last-child td { border-bottom: none; }
+
+  td:first-child { font-weight: 600; color: #0b2b4a; }
+  td:last-child  { font-weight: 600; color: #1f5a8e; }
+
+  /* ★ 改动 1：基础规则加 text-align: center，窄屏也居中 */
+  td p { margin-bottom: 0; font-size: 0.82rem; line-height: 1.5; text-align: center; }
+  td p + p { margin-top: 3px; }
+
+  /* ==================== 活动链接 ==================== */
+  .links-container {
+    margin-top: 1.8rem;
+    padding: 1.2rem 1rem 1.35rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-light);
+    background: linear-gradient(145deg, #f2f8ff, #e6f0fb);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .link-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 1.05rem;
+    font-size: 0.97rem;
+    font-weight: 600;
+    color: #1a3b5c;
+  }
+
+  .link-hint::before { content: "🔭"; font-size: 1.25rem; }
+
+  .link-hint::after {
+    content: "↓";
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent);
+    animation: bounce 1.6s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(4px); }
+  }
+
+  .activity-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+  }
+
+  .activity-links a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.9rem 1rem;
+    border-radius: 16px;
+    border: 1px solid #cfe1f2;
+    background: #fff;
+    box-shadow: 0 3px 8px rgba(30, 70, 120, 0.06);
+    color: #123456;
+    font-weight: 500;
+    font-size: 0.93rem;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: all 0.22s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .activity-links a::before { content: "🌠"; flex-shrink: 0; font-size: 1.05rem; }
+
+  .activity-links a::after {
+    content: "↗";
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: 1rem;
+    opacity: 0.45;
+    transition: all 0.22s ease;
+  }
+
+  .activity-links a:active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    transform: scale(0.985);
+  }
+
+  @media (hover: hover) {
+    .activity-links a:hover {
+      background: var(--blue);
+      border-color: var(--gold);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(30, 58, 95, 0.25);
+      transform: translateY(-2px);
+    }
+    .activity-links a:hover::after {
+      opacity: 1;
+      color: var(--gold);
+      transform: translate(2px, -2px);
+    }
+  }
+
+  /* ==================== 报名与缴费须知 ==================== */
+  .notice-section {
+    margin-top: 2rem;
+    padding: 1.35rem 1.1rem 1.55rem;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(230, 184, 0, 0.3);
+    background: linear-gradient(145deg, #fdfbf2, #faf5e6);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .notice-section h2 {
+    justify-content: center;
+    margin-top: 0;
+    padding-left: 0;
+    font-size: 1.16rem;
+    color: #5a4300;
+    text-align: center;
+    background: linear-gradient(90deg, transparent, rgba(230, 184, 0, 0.12), transparent);
+    border-radius: 0.6rem;
+  }
+
+  .notice-section h2::before {
+    content: "📋";
+    position: static;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 1.12rem;
+    line-height: 1;
+    color: inherit;
+    text-shadow: none;
+  }
+
+  .notice-section h2::after { display: none; }
+
+  .notice-section .notice-sub {
+    margin-bottom: 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #6b5a2a;
+  }
+
+  .notice-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 1.15rem 0 0.4rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #5a4300;
+  }
+
+  .notice-section h3::before {
+    content: "◆";
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    color: var(--gold);
+  }
+
+  .notice-section p,
+  .notice-section li {
+    font-size: 0.88rem;
+    line-height: 1.78;
+    color: #4a4026;
+    text-align: justify;
+  }
+
+  .notice-section p { margin-bottom: 0.5rem; }
+
+  .notice-section ul {
+    margin-bottom: 0.5rem;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .notice-section li {
+    position: relative;
+    padding-left: 1.1rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .notice-section li::before {
+    content: "·";
+    position: absolute;
+    left: 0.25rem;
+    top: 0;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .notice-section .highlight { font-weight: 600; color: #b8860b; }
+
+  .notice-section .notice-footer {
+    margin-top: 1.15rem;
+    padding-top: 0.8rem;
+    border-top: 1px dashed rgba(230, 184, 0, 0.42);
+    text-align: center;
+    font-size: 0.83rem;
+    color: #7a6a3a;
+  }
+
+  /* ==================== 夜空装饰层 ==================== */
+  .deco-sky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .deco-moon {
+    position: absolute;
+    top: 5%;
+    left: 6%;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fffdf0, #ffe9a8 45%, #f5d742 100%);
+    box-shadow:
+      0 0 22px rgba(255, 235, 150, 0.6),
+      0 0 50px rgba(245, 215, 66, 0.28);
+    opacity: 0.95;
+  }
+
+  .deco-stars {
+    position: absolute;
+    top: 8%;
+    right: 10%;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+      30px 20px 0 0 #cfe6ff,
+      70px 60px 0 0 #ffffff,
+      110px 15px 0 0 #a9d1ff,
+      150px 80px 0 0 #ffffff,
+      40px 110px 0 0 #cfe6ff,
+      100px 130px 0 0 #ffffff,
+      180px 40px 0 0 #a9d1ff;
+    opacity: 0.85;
+    animation: decoTwinkle 4s ease-in-out infinite alternate;
+  }
+
+  .deco-stars-2 {
+    position: absolute;
+    bottom: 12%;
+    left: 8%;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #ffe9a8;
+    box-shadow:
+      20px 10px 0 0 #ffd966,
+      55px 35px 0 0 #ffe9a8,
+      90px 5px 0 0 #ffd966,
+      30px 60px 0 0 #ffe9a8;
+    opacity: 0.75;
+    animation: decoTwinkle 5s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes decoTwinkle {
+    0%   { opacity: 0.35; }
+    100% { opacity: 1; }
+  }
+
+  /* ==================== 火箭 & 宇航员装饰 ==================== */
+  .deco-rocket {
+    position: absolute;
+    bottom: 10%;
+    left: 2%;
+    width: 100px;
+    opacity: 0.92;
+    animation: floatRocket 6s ease-in-out infinite alternate;
+  }
+
+  .deco-rocket img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+  }
+
+  .deco-astronaut {
+    position: absolute;
+    bottom: 14%;
+    right: 2%;
+    width: 120px;
+    opacity: 0.92;
+    animation: floatAstro 8s ease-in-out infinite alternate;
+  }
+
+  .deco-astronaut img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+  }
+
+  @keyframes floatRocket {
+    0%   { transform: translateY(0) rotate(-5deg); }
+    100% { transform: translateY(-15px) rotate(5deg); }
+  }
+
+  @keyframes floatAstro {
+    0%   { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-12px) rotate(3deg); }
+  }
+
+  /* ==================== 星轨 ==================== */
+  .star-trails {
+    position: absolute;
+    top: 6%;
+    right: 4%;
+    width: 0;
+    height: 0;
+    z-index: 1;
+    animation: starTrailRotate 200s linear infinite;
+  }
+
+  .star-trails .ring {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 50%;
+    border-style: solid;
+    border-width: 1.5px;
+    border-color: transparent;
+    border-top-color: rgba(210, 230, 255, 0.42);
+    border-right-color: rgba(210, 230, 255, 0.12);
+    transform: translate(-50%, -50%);
+    filter: blur(0.3px);
+  }
+
+  .ring-1 { width: 120px; height: 120px; border-top-color: rgba(255, 255, 255, 0.55); }
+  .ring-2 { width: 220px; height: 220px; border-top-color: rgba(255, 235, 170, 0.45); border-right-color: rgba(255, 235, 170, 0.10); }
+  .ring-3 { width: 340px; height: 340px; border-top-color: rgba(210, 230, 255, 0.40); }
+  .ring-4 { width: 480px; height: 480px; border-top-color: rgba(255, 235, 170, 0.32); border-right-color: rgba(255, 235, 170, 0.08); }
+  .ring-5 { width: 640px; height: 640px; border-top-color: rgba(210, 230, 255, 0.28); }
+  .ring-6 { width: 820px; height: 820px; border-top-color: rgba(255, 255, 255, 0.20); border-right-color: transparent; }
+
+  @keyframes starTrailRotate {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* ==================== 动效降级 ==================== */
+  @media (prefers-reduced-motion: reduce) {
+    .star-trails,
+    .deco-stars,
+    .deco-stars-2,
+    .brand-logo-wrap::before,
+    .link-hint::after,
+    .deco-rocket,
+    .deco-astronaut {
+      animation: none !important;
+    }
+  }
+
+  /* ==================== 扫码报名卡片 ==================== */
+  .qr-section {
+    margin-top: 1.8rem;
+  }
+
+  .qr-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 1.2rem 1.15rem;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(230, 184, 0, 0.38);
+    background: linear-gradient(145deg, #fffdf6, #fdf6e3);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .qr-card::after {
+    content: "✦";
+    position: absolute;
+    top: 0.55rem;
+    right: 0.8rem;
+    font-size: 0.9rem;
+    color: var(--gold);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .qr-img-wrap {
+    flex: 0 0 auto;
+    width: 118px;
+    height: 118px;
+    padding: 6px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow:
+      0 0 0 1px rgba(230, 184, 0, 0.32),
+      0 8px 18px rgba(12, 40, 72, 0.12);
+  }
+
+  .qr-img-wrap img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  .qr-text { min-width: 0; }
+
+  .qr-card h2.qr-title {
+    display: block;
+    justify-content: flex-start;
+    margin: 0 0 0.4rem;
+    padding: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #5a4300;
+    background: none;
+    border-radius: 0;
+  }
+
+  .qr-card h2.qr-title::before,
+  .qr-card h2.qr-title::after { display: none; }
+
+  .qr-desc {
+    margin-bottom: 0.35rem;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #4a4026;
+    text-align: left;
+  }
+
+  .qr-desc strong { color: #b8860b; font-weight: 600; }
+
+  .qr-note {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #8a7a4a;
+    text-align: left;
+  }
+
+  @media (max-width: 480px) {
+    .qr-card {
+      flex-direction: column;
+      gap: 0.9rem;
+      text-align: center;
+    }
+    .qr-img-wrap { width: 132px; height: 132px; }
+    .qr-desc, .qr-note { text-align: center; }
+    .qr-card h2.qr-title { text-align: center; }
+  }
+
+  /* ==================== 响应式：窄屏 ==================== */
+  @media (max-width: 560px) {
+    .deco-rocket,
+    .deco-astronaut { display: none; }
+
+    .deco-moon { top: 2.5%; left: 4%; width: 38px; height: 38px; }
+    .deco-stars { top: 3%; right: 5%; transform: scale(0.85); transform-origin: top right; }
+    .deco-stars-2 { bottom: 5%; left: 4%; transform: scale(0.8); transform-origin: bottom left; }
+    .star-trails { top: 4%; right: 2%; transform: scale(0.55); transform-origin: top right; }
+
+    th, td { padding: 0.65rem 0.45rem; font-size: 0.82rem; }
+    table tr:first-child td,
+    table tr:first-child th { font-size: 0.84rem; padding: 0.65rem 0.4rem; }
+    td p { font-size: 0.8rem; }
+  }
+
+  @media (min-width: 561px) and (max-width: 768px) {
+    .deco-rocket { width: 64px; left: 1%; bottom: 8%; }
+    .deco-astronaut { width: 78px; right: 1%; bottom: 10%; }
+  }
+
+  /* ==================== 中大屏 ==================== */
+  @media (min-width: 560px) {
+    body { padding: 2rem 1.5rem; }
+    .page-wrapper { padding: 2.2rem 2.1rem 2.5rem; }
+
+    .brand { gap: 1.2rem; }
+    .brand-logo-wrap { width: 84px; height: 84px; }
+    .main-title { font-size: 2rem; }
+    .sub-title { font-size: 1.15rem; }
+    .org-name { font-size: 0.95rem; }
+
+    p { font-size: 1rem; }
+    .lead { font-size: 1rem; padding: 1.35rem 1.55rem; }
+
+    h2 { font-size: 1.3rem; }
+    .fee-label { font-size: 1.38rem; }
+
+    th, td { padding: 1rem 1.1rem; font-size: 0.96rem; }
+    table tr:first-child td,
+    table tr:first-child th { font-size: 1rem; padding: 1rem 1rem; }
+
+    
+    td p {
+      font-size: 0.92rem;
+    }
+
+    .activity-links a { padding: 1rem 1.25rem; font-size: 0.98rem; }
+
+    .notice-section { padding: 1.75rem 1.55rem 1.95rem; }
+    .notice-section h2 { font-size: 1.32rem; }
+    .notice-section h3 { font-size: 1.03rem; }
+    .notice-section p,
+    .notice-section li { font-size: 0.93rem; }
+
+    .qr-card { gap: 1.4rem; padding: 1.4rem 1.5rem; }
+    .qr-img-wrap { width: 140px; height: 140px; }
+    .qr-card h2.qr-title { font-size: 1.15rem; }
+    .qr-desc { font-size: 0.93rem; }
+  }
+
+  @media (min-width: 900px) {
+    .page-wrapper { max-width: 960px; }
+    .brand { gap: 1.4rem; }
+    .brand-logo-wrap { width: 94px; height: 94px; }
+    .main-title { font-size: 2.3rem; }
+    .sub-title { font-size: 1.3rem; }
+    .org-name { font-size: 1.05rem; }
+
+    .deco-rocket { width: 130px; left: 5%; }
+    .deco-astronaut { width: 150px; right: 5%; }
+  }
+
+  @media (min-width: 1200px) {
+    .deco-rocket { width: 160px; left: 8%; bottom: 8%; }
+    .deco-astronaut { width: 180px; right: 8%; bottom: 10%; }
+  }
+
+  /* ==================== 超小屏 ==================== */
+  @media (max-width: 360px) {
+    .page-wrapper { padding: 1.3rem 0.95rem 1.6rem; border-radius: 22px; }
+    .brand { gap: 0.8rem; }
+    .brand-logo-wrap { width: 56px; height: 56px; }
+    .main-title { font-size: 1.25rem; }
+    .sub-title { font-size: 0.85rem; }
+    .org-name { font-size: 0.75rem; }
+    h2 { font-size: 1.02rem; }
+    .activity-links a { padding: 0.8rem 0.85rem; font-size: 0.88rem; }
+    .notice-section { padding: 1.1rem 0.85rem 1.3rem; }
+
+    th, td { padding: 0.55rem 0.35rem; font-size: 0.78rem; }
+    table tr:first-child td,
+    table tr:first-child th { font-size: 0.8rem; padding: 0.55rem 0.3rem; }
+    td p { font-size: 0.76rem; }
+  }
+
+  /* ==================== 滚动条 ==================== */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #0e1d2e; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb { background: #2c4a68; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3d6387; }
+</style>
+</head>
+<body>
+
+  <div class="deco-sky" aria-hidden="true" role="presentation">
+    <div class="deco-moon"></div>
+    <div class="deco-stars"></div>
+    <div class="deco-stars-2"></div>
+
+    <div class="star-trails">
+      <div class="ring ring-1"></div>
+      <div class="ring ring-2"></div>
+      <div class="ring ring-3"></div>
+      <div class="ring ring-4"></div>
+      <div class="ring ring-5"></div>
+      <div class="ring ring-6"></div>
+    </div>
+
+    <div class="deco-rocket">
+      <img src="image/rocket.png" alt="火箭装饰"
+           onerror="this.style.display='none'; console.warn('火箭图片未找到：image/rocket.png');">
+    </div>
+
+    <div class="deco-astronaut">
+      <img src="image/astronaut.png" alt="宇航员装饰"
+           onerror="this.style.display='none'; console.warn('宇航员图片未找到：image/astronaut.png');">
+    </div>
+  </div>
+
+  <main class="page-wrapper">
+
+    <!-- 品牌区：垂直居中排列 -->
+    <header class="brand">
+      <div class="brand-logo-wrap">
+        <img class="brand-logo" src="image/logo.png" alt="南阳师范学院星缘天文协会会徽">
+      </div>
+      <div class="brand-text">
+        <h1 class="main-title">“天文沙龙”招新啦！</h1>
+        <h2 class="sub-title">南阳师范学院星缘天文协会</h2>
+        <p class="org-name">南阳市昴星团教育科技有限公司</p>
+      </div>
+    </header>
+
+    <p class="lead">根植于师院4位天文博士团队的专业力量为支撑，专注青少年天文启蒙、星空观测实践、趣味科普课堂。用通俗易懂的语言、沉浸式的体验，带领孩子漫游星空，探索浩瀚宇宙，激发求知欲，提升科学思维与创新能力。</p>
+
+    <h2>1. 天文启蒙｜零基础入门</h2>
+    <p>由<strong>4位专业天文博士</strong>带队设计课程，融合知识讲解、观测技能训练、星空实践、趣味小实验。精心设计活动内容，集知识传授、技能训练、观测实践于一体，带领孩子初实识星空，完成启蒙。</p>
+
+    <h2>2. 天文爱好者｜灵活追星</h2>
+    <p>不少于10次精品活动，跟随专家聆听科普讲座、追踪特殊天象，天文协会提供专业追星辅导、观星工具与星空摄影指导，活动形式灵活，适合缺乏固定学习时间，又想仰望星空、探索宇宙的青年。</p>
+
+    <h2>3. 寒暑假进阶专题活动｜提升科学思维</h2>
+    <p>寒暑假精品进阶活动，以天文问题为切入点，融合科学探索基本思想与方法，着重提升青少年科学思维能力与创新能力。</p>
+
+    <div class="fee-label">收费标准</div>
+
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr>
+            <td>活动类型</td>
+            <td>频次/时间</td>
+            <td>收费</td>
+          </tr>
+          <tr>
+            <td>基础活动</td>
+            <td>每周末2小时</td>
+            <td>1200元/学期</td>
+          </tr>
+          <tr>
+            <td>天文爱好者</td>
+            <td>每年不少于10次</td>
+            <td><p>会员制</p><p>498/年</p></td>
+          </tr>
+          <tr>
+            <td>专项活动</td>
+            <td>寒暑假</td>
+            <td><p>独立核算</p><p>按活动另收</p></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="links-container">
+      <div class="link-hint">点击下方链接查看我们曾举办的活动</div>
+      <ul class="activity-links">
+        <li><a href="https://mp.weixin.qq.com/s/Sycy2MwEFQ6YP7KGSmTsvg" title="金星">探索金星 · 星缘天文协会走进南阳41小</a></li>
+        <li><a href="https://mp.weixin.qq.com/s/dw132v2ph4gjSBK-tCpRmg" title="水星">学习水星 · 星缘天文协会走进南阳41小</a></li>
+        <li><a href="https://mp.weixin.qq.com/s/aIyTwWq0-5kT94A8u8swUQ" title="太阳黑子">第二期天文沙龙活动 · 太阳探秘</a></li>
+        <li><a href="https://mp.weixin.qq.com/s/NQaCj2IxYH8z7bxM0151_g" title="装望远镜">第一期天文沙龙活动 · 太阳探秘</a></li>
+        <li><a href="https://mp.weixin.qq.com/s/HdIJDTL3Dm9NJ7kdtYtdyA" title="初识行星">初识八大行星 · 星缘天文协会走进南阳41小</a></li>
+      </ul>
+    </div>
+
+    <section class="qr-section" aria-labelledby="qr-title">
+      <div class="qr-card">
+        <div class="qr-img-wrap">
+          <img src="image/qrcode.png" alt="星星老师企业微信二维码，扫码添加报名咨询">
+        </div>
+        <div class="qr-text">
+          <h2 class="qr-title" id="qr-title">扫码添加星星老师</h2>
+          <p class="qr-desc">长按识别或扫码添加企业微信，发送 <strong>“学生姓名 + 学校 + 年级 + 家长姓名 + 联系方式”</strong> 即可报名登记。</p>
+          <p class="qr-note">报名前可先享受 2 次免费体验活动 🌟</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice-section">
+      <h2>天文沙龙报名与售后须知</h2>
+      <p>尊敬的家长/同学：</p>
+      <p>感谢您对我们天文沙龙的关注与支持。为保障您的权益，确保活动服务规范透明，特制定本须知。请您在报名前仔细阅读，一经报名即视为认可本须知内容。</p>
+
+      <h3>一、活动与体验说明</h3>
+      <ul>
+        <li><strong>体验权益：</strong>正式报名前，我们提供 <span class="highlight">2次免费体验</span> 机会，您将完整感受我们的活动氛围与分享内容。</li>
+        <li><strong>活动时间：</strong>学期内每周周末，15次/学期</li>
+        <li><strong>报名年级：</strong>四年级及以上</li>
+        <li><strong>活动时长：</strong>40元/小时，2小时/次</li>
+        <li><strong>正式报名：</strong>体验结束后，若您决定报名参与本学期的活动，需缴纳一学期（共15周）的活动费用，共计人民币 <span class="highlight">1200元</span>。</li>
+      </ul>
+
+      <h3>二、报名与缴费方式</h3>
+      <ul>
+        <li><strong>报名咨询：</strong>请添加“星星老师”微信，发送“学生姓名 + 学校 + 年级 + 家长姓名 + 联系方式”进行报名登记。</li>
+        <li><strong>缴费渠道：</strong>支持微信、支付宝扫码支付，或通过银行公户转账。</li>
+        <li><strong>对公账户信息（如需转账）：</strong><br>
+          户名：南阳市昴星团教育科技有限公司<br>
+          账号：255895024505<br>
+          开户行：中国银行股份有限公司南阳北京路支行
+        </li>
+        <li><strong>缴费凭证：</strong>请在转账时备注学生姓名及费用用途，转账完成后留存支付凭证提交“星星老师”核验，收款确认以银行实际到账记录为准。</li>
+      </ul>
+
+      <h3>三、退费规则</h3>
+      <ul>
+        <li><strong>体验期：</strong>体验阶段不收取任何费用，若体验后决定不参与，无需承担任何费用。</li>
+        <li><strong>活动开始前：</strong>若您已缴费但活动尚未正式开始（即未参加第一次活动），可申请全额退款。</li>
+        
+        <li><strong>活动开始后：</strong>我们将根据实际已参加次数进行核算。<br>基础活动退款金额 = 总费用（1200元）－ 已参加活动小时数 × 每小时费用<br>天文爱好者退款金额 = 总费用（498元）－ 已参加活动次数 × 50元/次</li>
+        <li><strong>特殊情形：</strong>若因不可抗力导致活动无法正常进行，我们将优先安排补期；若无法补期，将按未参加次数比例全额退还剩余费用。</li>
+      </ul>
+
+      <h3>四、退费流程</h3>
+      <ul>
+        <li><strong>申请方式：</strong>退费需家长来公司当面办理。活动次数由公司负责记录和审核。家长如对已发生的活动次数有异议，可以提供凭证。</li>
+        <li><strong>审核与处理：</strong>我们将在收到申请后的 <span class="highlight">3个工作日</span> 内完成审核。审核通过后，费用将原路返回至您的支付账户，通常 <span class="highlight">5-10个工作日</span> 到账。</li>
+      </ul>
+
+      <h3>五、温馨提示</h3>
+      <ul>
+        <li>请在报名前充分考虑时间安排，理性报名。</li>
+        <li>退费申请一旦提交并审核通过，将不可撤销。</li>
+      </ul>
+
+      <p class="notice-footer">本须知最终解释权归南阳昴星团教育科技有限公司所有。</p>
+    </div>
+  </main>
+</body>
+</html>
