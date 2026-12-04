@@ -144,15 +144,18 @@
     background: linear-gradient(90deg, transparent, var(--gold), var(--accent), var(--gold), transparent);
   }
 
+  /* ★ 改动 1：sub-title 强制 100% 宽 + 文本居中，保证与主标题中心线对齐 */
   .sub-title {
     position: static;
     display: block;
+    width: 100%;
     margin: 0 0 0.15rem;
     padding: 0;
     font-size: 1rem;
     font-weight: 600;
     line-height: 1.4;
     color: var(--blue);
+    text-align: center;
     background: none;
     border-radius: 0;
   }
@@ -160,12 +163,15 @@
   .sub-title::before,
   .sub-title::after { display: none; }
 
+  /* ★ 改动 2：org-name 同样强制 100% 宽 + 文本居中 */
   .org-name {
+    width: 100%;
     margin: 0;
     font-size: 0.85rem;
     font-weight: 500;
     line-height: 1.4;
     color: var(--ink-soft);
+    text-align: center;
   }
 
   /* ==================== 正文 ==================== */
@@ -270,9 +276,11 @@
     background: #fff;
   }
 
-  table tr > td:nth-child(1) { width: 26%; }
-  table tr > td:nth-child(2) { width: 42%; }
-  table tr > td:nth-child(3) { width: 32%; }
+  /* ★ 改动 3：4 列列宽重新分配，合计 100% */
+  table tr > td:nth-child(1) { width: 22%; }  /* 活动类型 */
+  table tr > td:nth-child(2) { width: 28%; }  /* 活动时间 */
+  table tr > td:nth-child(3) { width: 22%; }  /* 活动人数 */
+  table tr > td:nth-child(4) { width: 28%; }  /* 收费 */
 
   th, td {
     padding: 0.75rem 0.55rem;
@@ -312,7 +320,7 @@
   td:first-child { font-weight: 600; color: #0b2b4a; }
   td:last-child  { font-weight: 600; color: #1f5a8e; }
 
-  /* ★ 改动 1：基础规则加 text-align: center，窄屏也居中 */
+  /* 基础规则加 text-align: center，窄屏也居中 */
   td p { margin-bottom: 0; font-size: 0.82rem; line-height: 1.5; text-align: center; }
   td p + p { margin-top: 3px; }
 
@@ -810,7 +818,6 @@
     table tr:first-child td,
     table tr:first-child th { font-size: 1rem; padding: 1rem 1rem; }
 
-    
     td p {
       font-size: 0.92rem;
     }
@@ -873,7 +880,7 @@
 </head>
 <body>
 
-  <div class="deco-sky" aria-hidden="true" role="presentation">
+<div class="deco-sky" aria-hidden="true" role="presentation">
     <div class="deco-moon"></div>
     <div class="deco-stars"></div>
     <div class="deco-stars-2"></div>
@@ -914,44 +921,61 @@
 
     <p class="lead">根植于师院4位天文博士团队的专业力量为支撑，专注青少年天文启蒙、星空观测实践、趣味科普讲座。用通俗易懂的语言、沉浸式的体验，带领孩子漫游星空，探索浩瀚宇宙，激发求知欲，提升科学思维与创新能力。</p>
 
-    <h2>1. 天文启蒙｜零基础入门</h2>
-    <p>由<strong>4位专业天文博士</strong>带队设计课程，融合知识讲解、观测技能训练、星空实践、趣味小实验。精心设计活动内容，集知识传授、技能训练、观测实践于一体，带领孩子初实识星空，完成启蒙。</p>
+    <h2>1. 天文启蒙基础活动｜零基础入门</h2>
+    <p>由<strong>4位专业天文博士</strong>带队设计活动方案，融合知识讲解、观测技能训练、星空实践、趣味小实验。精心设计活动内容，集知识传授、技能训练、观测实践于一体，带领孩子初实识星空，完成启蒙。</p>
 
-    <h2>2. 天文爱好者｜灵活追星</h2>
+    <h2>2. 天文爱好者活动｜灵活追星</h2>
     <p>不少于10次精品活动，跟随专家聆听科普讲座、追踪特殊天象，天文协会提供专业追星辅导、观星工具与星空摄影指导，活动形式灵活，适合缺乏固定学习时间，又想仰望星空、探索宇宙的青年。</p>
 
-    <h2>3. 寒暑假进阶专题活动｜提升科学思维</h2>
+    <h2>3. 寒暑假专题活动｜科学思维训练</h2>
     <p>寒暑假精品进阶活动，以天文问题为切入点，融合科学探索基本思想与方法，着重提升青少年科学思维能力与创新能力。</p>
 
     <div class="fee-label">收费标准</div>
-
-    <div class="table-wrap">
-      <table>
-        <tbody>
-          <tr>
-            <td>活动类型</td>
-            <td>活动时间</td>
-            <td>收费</td>
-          </tr>
-          <tr>
-            <td>基础活动</td>
-            <td>每周末2小时</td>
-            <td>1200元/学期</td>
-          </tr>
-          <tr>
-            <td>天文爱好者</td>
-            <td>每年不少于10次</td>
-            <td><p>会员制</p><p>498/年</p></td>
-          </tr>
-          <tr>
-            <td>专项活动</td>
-            <td>寒暑假</td>
-            <td><p>独立核算</p><p>按活动另收</p></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
+    <table border="0" cellspacing="0" >
+      <tr >
+        <td width="2072" valign="center" nowrap colspan="6" ><p align="center" ><strong>活动收费汇总表</strong><strong> </strong></p></td>
+      </tr>
+      <tr >
+        <td width="196" valign="center" ><p align="center" ><strong>活动类型</strong><strong> </strong></p></td>
+        <td width="420" valign="center" ><p align="center" ><strong>时间频次</strong><strong> </strong></p></td>
+        <td width="140" valign="center" ><p align="center" ><strong>人数</strong><strong> </strong></p></td>
+        <td width="364" valign="center" ><p align="center" ><strong>收费</strong><strong> </strong></p></td>
+        <td width="476" valign="center" ><p align="center" ><strong>费用包含</strong><strong> </strong></p></td>
+        <td width="476" valign="center" ><p align="center" ><strong>退费</strong><strong> </strong></p></td>
+      </tr>
+      <tr >
+        <td width="196" valign="center" ><p >基础活动 </p></td>
+        <td width="420" valign="center" ><p >15次/学期，每周周末2小时/次，可调班 </p></td>
+        <td width="140" valign="center" ><p >&nbsp;</p></td>
+        <td width="364" valign="center" ><p >1200元/学期（折合80元/次） </p></td>
+        <td width="476" valign="center" ><p >含讲师、器材使用、场地和活动材料；不含交通、餐饮、保险 </p></td>
+        <td width="476" valign="center" ><p >按已参加次数×80元扣除 </p></td>
+      </tr>
+      <tr >
+        <td width="196" valign="center" ><p >天文爱好者 </p></td>
+        <td width="420" valign="center" ><p >会员制，每年不少于10次 </p></td>
+        <td width="140" valign="center" ><p >&nbsp;</p></td>
+        <td width="364" valign="center" ><p >498元/年（折合约49.8元/次） </p></td>
+        <td width="476" valign="center" ><p >&nbsp;</p></td>
+        <td width="476" valign="center" ><p >按已参加次数×50元扣除，扣完为止 </p></td>
+      </tr>
+      <tr >
+        <td width="196" valign="center" ><p >专题活动 </p></td>
+        <td width="420" valign="center" ><p >寒暑假开展 </p></td>
+        <td width="140" valign="center" ><p >&nbsp;</p></td>
+        <td width="364" valign="center" ><p >按每期活动另行公示 </p></td>
+        <td width="476" valign="center" ><p >独立核算 </p></td>
+        <td width="476" valign="center" ><p >具体价格和退费规则随每期活动通知公布 </p></td>
+      </tr>
+      <tr >
+        <td width="196" valign="center" ><p >免费体验 </p></td>
+        <td width="420" valign="center" ><p >正式报名前 </p></td>
+        <td width="140" valign="center" ><p >&nbsp;</p></td>
+        <td width="364" valign="center" ><p >免费（可享2次） </p></td>
+        <td width="476" valign="center" ><p >体验不收费 </p></td>
+        <td width="476" valign="center" ><p >不计入15次正式活动 </p></td>
+      </tr>
+    </table>
     <div class="links-container">
       <div class="link-hint">点击下方链接查看我们曾举办的活动</div>
       <ul class="activity-links">
@@ -977,25 +1001,29 @@
     </section>
 
     <div class="notice-section">
-      <h2>天文沙龙报名与售后须知</h2>
+      <h2>天文沙龙报名须知</h2>
       <p>&nbsp;</p>
       <p>尊敬的家长/同学：</p>
       <p>感谢您对我们天文沙龙的关注与支持。为保障您的权益，确保活动服务规范透明，特制定本须知。请您在报名前仔细阅读，一经报名即视为认可本须知内容。</p>
 
-      <h3>一、活动与体验说明</h3>
+      <h3>一、体验活动</h3>
       <ul>
-        <li><strong>体验权益：</strong>正式报名前，我们提供 <span class="highlight">2次免费体验</span> 机会，您将完整感受我们的活动氛围与分享内容。</li>
-        <li><strong>活动时间：</strong>学期内每周周末，15次/学期</li>
-        <li><strong>报名年级：</strong>四年级及以上</li>
-        <li><strong>活动时长：</strong>40元/小时，2小时/次</li>
-        <li><strong>正式报名：</strong>体验结束后，若您决定报名参与本学期的活动，需缴纳一学期（共15周）的活动费用，共计人民币 <span class="highlight">1200元</span>。</li>
+        <li><strong>0元体验权益：</strong>正式报名前，您可以享受 <span class="highlight">2次免费试听体验</span> 权益，您将完整感受我们的课堂环境、活动氛围与分享内容。</li>
+        <li><strong>活动时间：</strong>学期内每周周末，15次/学期，可以调班</li>
+        <li><strong>报名年级：</strong>小学四年级及以上</li>
+        <li><strong>活动时长：</strong>2小时/次</li>
+        <li><strong>正式报名：</strong>体验结束后，若您决定报名参与本学期的活动，需缴纳一学期（共15周）的活动费用，共计 <span class="highlight">1200元</span>。</li>
+        <li>2次免费体验不计入15次正式活动，体验不收费；体验后报名缴纳1200元/学期。</li>
       </ul>
-
+		<h3>二、费用说明</h3>
+        <ul>
+        <li>费用包含：讲师、器材使用、场地、活动材料；不包含：交通、餐饮、保险等。</li></ul>
+        
       <h3>二、报名与缴费方式</h3>
       <ul>
         <li><strong>报名咨询：</strong>请添加“星星老师”微信，发送“学生姓名 + 学校 + 年级 + 家长姓名 + 联系方式”进行报名登记。</li>
         <li><strong>缴费渠道：</strong>支持微信、支付宝扫码支付，或通过银行公户转账。</li>
-        <li><strong>对公账户信息（如需转账）：</strong><br>
+        <li><strong>对公账户信息：</strong><br>
           户名：南阳市昴星团教育科技有限公司<br>
           账号：255895024505<br>
           开户行：中国银行股份有限公司南阳北京路支行
@@ -1007,8 +1035,8 @@
       <ul>
         <li><strong>体验期：</strong>体验阶段不收取任何费用，若体验后决定不参与，无需承担任何费用。</li>
         <li><strong>活动开始前：</strong>若您已缴费但活动尚未正式开始（即未参加第一次活动），可申请全额退款。</li>
-        
-        <li><strong>活动开始后：</strong>我们将根据实际已参加次数进行核算。<br>基础活动退款金额 = 总费用（1200元）－ 已参加活动小时数 × 每小时费用<br>天文爱好者退款金额 = 总费用（498元）－ 已参加活动次数 × 50元/次</li>
+        <li><strong>活动开始后：</strong><br>1.天文爱好者退费按照每次活动50元标准核算已发生费用。<br>天文爱好者退款金额 = 总费用（498元）－ 已参加活动次数 × 50元/次<br>2.天文基础活动退费按照每次活动80元标准核算已发生费用。<br>基础活动退款金额 = 总费用（1200元）－ 已参加活动小时数 × 每小时费用</li>
+        <li><strong>已参加次数达到10次及以上不再退费。</strong></li>
         <li><strong>特殊情形：</strong>若因不可抗力导致活动无法正常进行，我们将优先安排补期；若无法补期，将按未参加次数比例全额退还剩余费用。</li>
       </ul>
 
@@ -1021,10 +1049,9 @@
       <h3>五、温馨提示</h3>
       <ul>
         <li>请在报名前充分考虑时间安排，理性报名。</li>
-        <li>退费申请一旦提交并审核通过，将不可撤销。</li>
       </ul>
 
-      <p class="notice-footer">本须知最终解释权归南阳昴星团教育科技有限公司所有。</p>
+      <p class="notice-footer">本须知最终解释权归南阳市昴星团教育科技有限公司所有。</p>
     </div>
   </main>
 </body>
