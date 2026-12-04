@@ -295,18 +295,25 @@
     padding: 0.75rem 0.5rem;
   }
 
+  /* 所有数据行统一居中（表头已单独居中） */
   table tr:not(:first-child) td {
     background: #fff;
+    text-align: center;
     border-bottom: 1px solid #e8eff7;
   }
 
-  table tr:not(:first-child):nth-child(even) td { background: #f7fbff; }
+  /* 只负责斑马纹底色，不再重复 text-align */
+  table tr:not(:first-child):nth-child(even) td {
+    background: #f7fbff;
+  }
+
   table tr:last-child td { border-bottom: none; }
 
   td:first-child { font-weight: 600; color: #0b2b4a; }
   td:last-child  { font-weight: 600; color: #1f5a8e; }
 
-  td p { margin-bottom: 0; font-size: 0.82rem; line-height: 1.5; }
+  /* ★ 改动 1：基础规则加 text-align: center，窄屏也居中 */
+  td p { margin-bottom: 0; font-size: 0.82rem; line-height: 1.5; text-align: center; }
   td p + p { margin-top: 3px; }
 
   /* ==================== 活动链接 ==================== */
@@ -802,7 +809,11 @@
     th, td { padding: 1rem 1.1rem; font-size: 0.96rem; }
     table tr:first-child td,
     table tr:first-child th { font-size: 1rem; padding: 1rem 1rem; }
-    td p { font-size: 0.92rem; }
+
+    
+    td p {
+      font-size: 0.92rem;
+    }
 
     .activity-links a { padding: 1rem 1.25rem; font-size: 0.98rem; }
 
@@ -923,13 +934,13 @@
             <td>收费</td>
           </tr>
           <tr>
-            <td>天文启蒙</td>
+            <td>基础活动</td>
             <td>每周末2小时</td>
             <td>1200元/学期</td>
           </tr>
           <tr>
             <td>天文爱好者</td>
-            <td><p>不定期活动</p><p>（每年不低于10次）</p></td>
+            <td>每年不少于10次</td>
             <td><p>会员制</p><p>498/年</p></td>
           </tr>
           <tr>
@@ -960,7 +971,7 @@
         <div class="qr-text">
           <h2 class="qr-title" id="qr-title">扫码添加星星老师</h2>
           <p class="qr-desc">长按识别或扫码添加企业微信，发送 <strong>“学生姓名 + 学校 + 年级 + 家长姓名 + 联系方式”</strong> 即可报名登记。</p>
-          <p class="qr-note">报名前可先体验 2 次免费活动 🌟</p>
+          <p class="qr-note">报名前可先享受 2 次免费体验活动 🌟</p>
         </div>
       </div>
     </section>
@@ -975,7 +986,7 @@
         <li><strong>体验权益：</strong>正式报名前，我们提供 <span class="highlight">2次免费体验</span> 机会，您将完整感受我们的活动氛围与分享内容。</li>
         <li><strong>活动时间：</strong>学期内每周周末，15次/学期</li>
         <li><strong>报名年级：</strong>四年级及以上</li>
-        <li><strong>活动时长：</strong>40元/课时，2课时/次</li>
+        <li><strong>活动时长：</strong>40元/小时，2小时/次</li>
         <li><strong>正式报名：</strong>体验结束后，若您决定报名参与本学期的活动，需缴纳一学期（共15周）的活动费用，共计人民币 <span class="highlight">1200元</span>。</li>
       </ul>
 
@@ -984,24 +995,25 @@
         <li><strong>报名咨询：</strong>请添加“星星老师”微信，发送“学生姓名 + 学校 + 年级 + 家长姓名 + 联系方式”进行报名登记。</li>
         <li><strong>缴费渠道：</strong>支持微信、支付宝扫码支付，或通过银行公户转账。</li>
         <li><strong>对公账户信息（如需转账）：</strong><br>
-          户名：南阳昴星团教育科技有限公司<br>
-          账号：【请替换为银行账号】<br>
-          开户行：【请替换为具体支行名称】
+          户名：南阳市昴星团教育科技有限公司<br>
+          账号：255895024505<br>
+          开户行：中国银行股份有限公司南阳北京路支行
         </li>
-        <li><strong>缴费凭证：</strong>缴费成功后，请务必截图保存支付凭证，并发送给“星星老师”进行确认。</li>
+        <li><strong>缴费凭证：</strong>请在转账时备注学生姓名及费用用途，转账完成后留存支付凭证提交“星星老师”核验，收款确认以银行实际到账记录为准。</li>
       </ul>
 
       <h3>三、退费规则</h3>
       <ul>
         <li><strong>体验期：</strong>体验阶段不收取任何费用，若体验后决定不参与，无需承担任何费用。</li>
         <li><strong>活动开始前：</strong>若您已缴费但活动尚未正式开始（即未参加第一次活动），可申请全额退款。</li>
-        <li><strong>活动开始后：</strong>我们将根据实际已参加次数进行核算。退款金额 = 总费用（1200元）- 已参加活动次数×课时费用 - 已产生的教具 / 材料费用（如有）。</li>
+        
+        <li><strong>活动开始后：</strong>我们将根据实际已参加次数进行核算。<br>基础活动退款金额 = 总费用（1200元）－ 已参加活动小时数 × 每小时费用<br>天文爱好者退款金额 = 总费用（498元）－ 已参加活动次数 × 50元/次</li>
         <li><strong>特殊情形：</strong>若因不可抗力导致活动无法正常进行，我们将优先安排补期；若无法补期，将按未参加次数比例全额退还剩余费用。</li>
       </ul>
 
       <h3>四、退费流程</h3>
       <ul>
-        <li><strong>申请方式：</strong>请通过星星老师企业微信提交退费申请，并提供报名时的姓名、联系方式及缴费凭证。</li>
+        <li><strong>申请方式：</strong>退费需家长来公司当面办理。活动次数由公司负责记录和审核。家长如对已发生的活动次数有异议，可以提供凭证。</li>
         <li><strong>审核与处理：</strong>我们将在收到申请后的 <span class="highlight">3个工作日</span> 内完成审核。审核通过后，费用将原路返回至您的支付账户，通常 <span class="highlight">5-10个工作日</span> 到账。</li>
       </ul>
 
