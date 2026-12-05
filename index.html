@@ -764,7 +764,42 @@
     color: #8a7a4a;
     text-align: left;
   }
+  
+  
+  
+  
+  /* 网格容器 */
+.activity-gallery {
+  display: grid;
+  /* 自动填充列，每列最小200px，最大平分剩余空间 */
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px; /* 图片间距 */
+  padding: 20px;
+}
 
+/* 图片项容器 */
+.gallery-item {
+  overflow: hidden;
+  border-radius: 8px; /* 圆角效果 */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* 轻微阴影增加层次感 */
+  transition: transform 0.3s ease;
+}
+
+/* 图片本身 */
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 保持图片比例并填满容器，不变形 */
+  display: block;
+}
+
+/* 鼠标悬停效果：轻微放大 */
+.gallery-item:hover {
+  transform: scale(1.03);
+  cursor: pointer;
+}
+  
+  
   @media (max-width: 480px) {
     .qr-card {
       flex-direction: column;
@@ -997,14 +1032,27 @@
       <h3>一、体验活动</h3>
       <ul>
         <li><strong>0元体验权益：</strong>正式报名前，可以享受 <span class="highlight">2次免费试听体验</span> 权益，您和孩子将完整感受我们的课堂环境、活动氛围与分享内容。</li>
-        <li><strong>活动时间：</strong>学期内每周周末，15次/学期</li>
-        <li><strong>报名年级：</strong>小学四年级及以上</li>
-        <li><strong>活动时长：</strong>2小时/次</li>
-        <li><strong>正式报名：</strong>体验结束后，若您决定报名参与本学期的活动，需缴纳一学期（共15周）的活动费用，共计 <span class="highlight">1200元</span>。</li>
+       
       </ul>
 
-      <h3>二、报名与缴费方式</h3>
+	  <h3>二、基础活动安排</h3>
+		<ul>
+        
+        <li><strong>活动地点：</strong>南阳师范学院科创楼1302室</li>
+        <li><strong>活动时间：</strong>学期内每周日上午9：30到11：30，其他时间依天气情况开展观测活动或科技制作活动，详情当周于群内通知</li>
+        <li><strong>报名年级：</strong>小学四年级至初中三年级</li>
+		<li><strong>活动人数：</strong>4-6年级，每组10人，7-9年级，每组10人</li>
+        <li><strong>活动时长：</strong>单次2小时，每小时40元</li>
+
+        
+        </ul>
+
+
+
+      <h3>三、报名与缴费方式</h3>
       <ul>
+      <li><strong>正式报名：</strong>体验结束后，若您决定报名参与本学期的活动，需缴纳一学期（共15周）的活动费用，共计 <span class="highlight">1200元</span>。</li>
+      
         <li><strong>报名咨询：</strong>请添加“星星老师”微信，发送“学生姓名 + 学校 + 年级 + 家长姓名 + 联系方式”进行报名登记。</li>
         <li><strong>缴费渠道：</strong>支持微信、支付宝扫码支付，或通过银行公户转账。</li>
         <li><strong>对公账户信息：</strong><br>
@@ -1015,16 +1063,13 @@
         <li><strong>缴费凭证：</strong>请在转账时备注学生姓名及费用用途，例如“小明+基础活动”，转账完成后留存支付凭证提交“星星老师”核验，收款确认以银行实际到账记录为准。</li>
       </ul>
 
-      <h3>三、退费原则和方式</h3>
+      <h3>四、退费原则和方式</h3>
       <ul>
         <li><strong>体验期：</strong>体验阶段不收取任何费用，若体验后决定不参与，无需承担任何费用。</li>
         <li><strong>活动开始前：</strong>若您已缴费但活动尚未正式开始（即未参加第一次活动），可申请全额退款。</li>
         <li><strong>活动开始后：</strong><br>1.天文爱好者退费按照每次活动50元标准核算已发生费用。<br>天文爱好者退款金额 = 总费用（498元）－ 已参加活动次数 × 50元/次<br>2.天文基础活动退费按照每次活动80元标准核算已发生费用。<br>基础活动退款金额 = 总费用（1200元）－ 已参加活动小时数 × 每小时费用</li>
         <li><strong>特殊情形：</strong>若因不可抗力导致活动无法正常进行，我们将优先安排补期；若无法补期，将按未参加次数比例全额退还剩余费用。</li>
-      </ul>
-
-      <h3>四、退费流程</h3>
-      <ul>
+      
         <li><strong>申请方式：</strong>退费需家长来公司当面办理。活动次数由公司负责记录和审核。家长如对已发生的活动次数有异议，可以提供凭证。</li>
         <li><strong>审核与处理：</strong>我们将在收到申请后的 <span class="highlight">3个工作日</span> 内完成审核。审核通过后，费用将原路返回至您的支付账户，通常 <span class="highlight">5-10个工作日</span> 到账。</li>
       </ul>
@@ -1036,6 +1081,33 @@
 
       <p class="notice-footer">本须知最终解释权归南阳市昴星团教育科技有限公司所有。</p>
     </div>
+
+
+<div class="activity-gallery">
+  <div class="gallery-item"><img src="image/img1.jpg" alt="活动照片1"></div>
+  <div class="gallery-item"><img src="image/img2.jpg" alt="活动照片2"></div>
+  <div class="gallery-item"><img src="image/img3.jpg" alt="活动照片3"></div>
+  <div class="gallery-item"><img src="image/img3_1.jpg" alt="活动照片3_1"></div>
+
+  <div class="gallery-item"><img src="image/img4.jpg" alt="活动照片4"></div>
+   <div class="gallery-item"><img src="image/img4_1.jpg" alt="活动照片4"></div>
+    <div class="gallery-item"><img src="image/img4_2.png" alt="活动照片4"></div>
+  <div class="gallery-item"><img src="image/img5.jpg" alt="活动照片5"></div>
+  <div class="gallery-item"><img src="image/img6.jpg" alt="活动照片6"></div>
+<!--  <div class="gallery-item"><img src="image/img7.jpg" alt="活动照片7"></div> -->
+  <div class="gallery-item"><img src="image/img8.jpg" alt="活动照片8"></div> 
+  <div class="gallery-item"><img src="image/img9.jpg" alt="活动照片9"></div> 
+  <div class="gallery-item"><img src="image/img10.png" alt="木星10"></div> 
+  <div class="gallery-item"><img src="image/img11.jpg" alt="深空摄影11"></div> 
+  <div class="gallery-item"><img src="image/moon1030.jpg" alt="1030月球"></div> 
+  <div class="gallery-item"><img src="image/img12.jpg" alt="深空12"></div> 
+  <div class="gallery-item"><img src="image/img13.jpg" alt="深空13"></div> 
+</div>
+
+
+
+
   </main>
 </body>
+
 </html>
