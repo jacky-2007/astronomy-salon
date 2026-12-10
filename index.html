@@ -430,6 +430,27 @@
 
   td p { margin-bottom: 0; font-size: 0.82rem; line-height: 1.5; text-align: center; }
   td p + p { margin-top: 3px; }
+  
+  
+  /*报名跳转按钮*/
+  .baoming-btn {
+  display: inline-block;
+  padding: 10px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background-color: #007bff;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: background-color 0.3s;
+  cursor: pointer;
+}
+.baoming-btn:hover {
+  background-color: #0056b3;
+}
+
+
+
 
   /* ==================== 活动链接 ==================== */
   .links-container {
@@ -824,6 +845,7 @@
     height: 118px;
     padding: 6px;
     background: #fff;
+
     border-radius: 14px;
     box-shadow:
       0 0 0 1px rgba(230, 184, 0, 0.32),
@@ -896,23 +918,30 @@
     }
   }
 
-  .inbox {
-    display: flex;
-    width: 500%; /* 5 张图片 */
-    height: 100%;
-    animation: lunbo 10s infinite;
-    will-change: transform;
-  }
 
-  .inbox img {
-    flex: 0 0 20%; /* 每张占 1/5 */
-    width: 20%;
-    height: 100%;
-    object-fit: cover;   /* 保持比例填满容器，避免变形 */
-    object-position: center;
-    display: block;
-    /* 移除浮动，改用 flex 布局，更稳定 */
-  }
+
+
+.outbox {
+  width: 100%; max-width: 720px; margin: 1.2rem auto 0.6rem;
+  overflow: hidden; border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm); background: #f0f4f9;
+  aspect-ratio: 800 / 285; position: relative;
+}
+@supports not (aspect-ratio: 1 / 1) {
+  .outbox { height: 0; padding-bottom: 35.625%; }
+}
+.inbox {
+  display: flex; height: 100%;
+  transition: transform 0.6s ease-in-out;
+  will-change: transform;
+}
+.inbox img {
+  flex: 0 0 100%; width: 100%; height: 100%;
+  object-fit: cover; object-position: center; display: block;
+}
+
+
+
 
   @keyframes lunbo {
     0%, 15%   { transform: translateX(0); }
@@ -1182,13 +1211,18 @@
     <!-- 轮播图优化：使用 aspect-ratio 和 flex 布局，图片 object-fit: cover 保证不变形 -->
     <div class="outbox">
       <div class="inbox">
-        <img src="image/img8_1.jpg" alt="活动图片1">
-        <img src="image/img8.jpg" alt="活动图片2">
-        <img src="image/img8_2.jpg" alt="活动图片3">
-        <img src="image/img8_3.jpg" alt="活动图片4">
-        <img src="image/img8_1.jpg" alt="活动图片1（循环）">
+        <img src="image/nynu.jpg" alt="活动图片1">
+        <img src="image/nynu阳子湖.jpg" alt="阳子湖">
+        <img src="image/nynu西子湖美景.jpg" alt="西子湖">
+
+        <img src="image/nynu图书馆.jpg" alt="图书馆">
+        <img src="image/深空摄影.png" alt="深空望远镜">
+        <img src="image/nynu.jpg" alt="活动图片1（循环）">
       </div>
     </div>
+
+
+
 
     <div class="brand-logo-wrap">
       <img class="brand-logo" src="image/logo.png" alt="南阳师范学院星缘天文协会会徽">
@@ -1237,7 +1271,7 @@
         <tr>
           <td>基础活动</td>
           <td>每周日上午9:00-11:00</td>
-          <td><span class="delete">1800元/学期</span><p><span class="highlight">早鸟价：1499元/学期</span></p></td>
+          <td><span class="delete">1899元/学期</span><p><span class="highlight">早鸟价：1499元/学期</span></p></td>
         </tr>
         <tr>
           <td>天文爱好者</td>
@@ -1254,14 +1288,27 @@
   </div>
 
   <div class="links-container">
-    <div class="link-hint">点击下方链接查看我们曾举办的活动</div>
+    <div class="link-hint">点击下方链接查看我们近期开展的活动</div>
     <ul class="activity-links">
-      <li><a target="_blank" href="https://mp.weixin.qq.com/s/Sycy2MwEFQ6YP7KGSmTsvg" title="金星">探索金星 · 星缘天文协会走进南阳41小</a></li>
+       <li><a target="_blank" href="#" title="火星">探索火星 · 星缘天文协会走进南阳41小</a></li>
+       <li><a target="_blank" href="https://mp.weixin.qq.com/s/Sycy2MwEFQ6YP7KGSmTsvg" title="金星">探索金星 · 星缘天文协会走进南阳41小</a></li>
+
       <li><a target="_blank" href="https://mp.weixin.qq.com/s/dw132v2ph4gjSBK-tCpRmg" title="水星">学习水星 · 星缘天文协会走进南阳41小</a></li>
       <li><a target="_blank" href="https://mp.weixin.qq.com/s/aIyTwWq0-5kT94A8u8swUQ" title="太阳黑子">第二期天文沙龙活动 · 太阳探秘</a></li>
       <li><a target="_blank" href="https://mp.weixin.qq.com/s/NQaCj2IxYH8z7bxM0151_g" title="装望远镜">第一期天文沙龙活动 · 太阳探秘</a></li>
       <li><a target="_blank" href="https://mp.weixin.qq.com/s/HdIJDTL3Dm9NJ7kdtYtdyA" title="初识行星">初识八大行星 · 星缘天文协会走进南阳41小</a></li>
     </ul>
+    <!-- 轮播图优化：使用 aspect-ratio 和 flex 布局，图片 object-fit: cover 保证不变形 -->
+    <div class="outbox">
+      <div class="inbox">
+        <img src="image/img8_1.jpg" alt="活动图片1">
+        <img src="image/img8.jpg" alt="活动图片2">
+        <img src="image/img8_2.jpg" alt="活动图片3">
+        <img src="image/img8_3.jpg" alt="活动图片4">
+        <img src="image/img8_1.jpg" alt="活动图片1（循环）">
+      </div>
+    </div>
+
   </div>
 
   <section class="qr-section" aria-labelledby="qr-title">
@@ -1271,9 +1318,13 @@
       </div>
       <div class="qr-text">
         <h2 class="qr-title" id="qr-title">扫码添加星星老师</h2>
-        <p class="qr-desc">长按识别或扫码添加企业微信，发送 <strong>“学生姓名 + 学校 + 年级 + 家长姓名 + 联系方式”</strong> 即可报名登记。</p>
+        <p class="qr-desc">长按识别或扫码添加微信，发送 <strong>“学生姓名 + 学校 + 年级 + 家长姓名 + 联系方式”</strong> 即可报名登记。</p>
         <p class="qr-note">报名前可先凭券享受 2 次体验活动 🌟</p>
-      </div>
+        <div class="baoming"><a class="baoming-btn" href="#我要报名">点此报名</a></div>
+<!-- Wenjuan Layer Begin --> 
+<div id="idy_floatdiv" style="position:fixed;display:flex;right:0;bottom:20%;width:30px;border-top-left-radius:6px;border-bottom-left-radius:6px;height:100px;background:#0052d9;line-height: 24px;writing-mode:vertical-rl;align-items:center;justify-content:center;font-family:PingFangSC-Regular;font-size:16px;"> <a href="https://wj.qq.com/s2/29002865/2f90/" target="blank" style="color:#FFFFFF;text-decoration:none;">天文沙龙报名</a> </div> 
+<!-- Wenjuan Layer End -->
+</div>
     </div>
   </section>
 
@@ -1290,6 +1341,7 @@
 
     <h3>二、天文沙龙安排</h3>
     <ul>
+    
     <h4>基础活动安排</h4>
       <li><strong>活动地点：</strong>南阳师范学院实训楼1号楼1302室</li>
       <li><strong>活动时间：</strong>学期内每周日上午9：00到11：00，周末其他时间依天气情况开展观测活动或科技制作活动，详情当周于群内通知</li>
@@ -1319,7 +1371,7 @@
     <ul>
       <li><strong>体验期：</strong>体验阶段不收取任何费用，若体验后决定不参与，无需承担任何费用。</li>
       <li><strong>活动开始前：</strong>若您已缴费但活动尚未正式开始（即未参加第一次活动），可申请全额退款。</li>
-      <li><strong>活动开始后：</strong><br>1.天文爱好者退费按照每次活动50元标准核算已发生费用。<br>天文爱好者退款金额 = 总费用（498元）－ 已参加活动次数 × 50元/次<br>2.天文基础活动退费按照每次活动120元标准核算已发生费用。<br>基础活动退款金额 = 总费用－ 已参加活动小时数 × 每小时费用</li>
+      <li><strong>活动开始后：</strong><br>1.天文爱好者退费按照每次活动50元标准核算已发生费用。<br>天文爱好者退款金额 = 总费用（498元）－ 已参加活动次数 × 50元/次<br>2.天文基础活动退费按照每次活动120元标准核算已发生费用。<br>基础活动退款金额 = 总费用－ 已参加活动次数 × 每次活动费用</li>
       <li><strong>特殊情形：</strong>若因不可抗力导致活动无法正常进行，我们将优先安排补期；若无法补期，将按未参加次数比例全额退还剩余费用。</li>
       <li><strong>申请方式：</strong>退费需家长来公司当面办理。活动次数由公司负责记录和审核。家长如对已发生的活动次数有异议，可以提供凭证。</li>
       <li><strong>审核与处理：</strong>我们将在收到申请后的 <span class="highlight">3个工作日</span> 内完成审核。审核通过后，费用将原路返回至您的支付账户，通常 <span class="highlight">5-10个工作日</span> 到账。</li>
@@ -1332,8 +1384,14 @@
     </ul>
 
     <p class="notice-footer">本须知最终解释权归南阳市昴星团教育科技有限公司所有。</p>
+    <a id="我要报名"></a>
+    <div><iframe id='idy_frame' height="100%" width="100%" src="https://wj.qq.com/s2/29002865/2f90/" frameborder="0" style='min-height:650px' allowfullscreen sandbox="allow-same-origin allow-scripts allow-modals allow-downloads allow-forms allow-popups"></iframe></div>
+    
+    
+    
+    
   </div>
-<iframe id='idy_frame' height="100%" width="100%" src="https://wj.qq.com/s2/29002865/2f90/" frameborder="0" style='min-height:650px' allowfullscreen sandbox="allow-same-origin allow-scripts allow-modals allow-downloads allow-forms allow-popups"></iframe>
+
 
   <div class="activity-gallery">
     <div class="gallery-item"><img src="image/img1.jpg" alt="活动照片1"></div>
@@ -1365,9 +1423,7 @@
   <button class="lightbox-close" type="button" aria-label="关闭预览">✕</button>
   <img src="" alt="放大的活动照片">
 </div>
-<!-- Wenjuan Layer Begin --> 
-<div id="idy_floatdiv" style="position:fixed;display:flex;right:0;bottom:10%;width:30px;border-top-left-radius:6px;border-bottom-left-radius:6px;height:100px;background:#0052d9;line-height: 24px;writing-mode:vertical-rl;align-items:center;justify-content:center;font-family:PingFangSC-Regular;font-size:16px;"> <a href="https://wj.qq.com/s2/29002865/2f90/" target="blank" style="color:#FFFFFF;text-decoration:none;">天文沙龙报名</a> </div> 
-<!-- Wenjuan Layer End -->
+
 
 <script>
 (function () {
@@ -1400,6 +1456,57 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') closeLightbox();
+  });
+})();
+
+(function () {
+  // 找到页面上所有轮播容器（.outbox 里的 .inbox）
+  var carousels = document.querySelectorAll('.outbox .inbox');
+
+  carousels.forEach(function (carousel) {
+    var imgs = carousel.querySelectorAll('img');
+    var count = imgs.length;
+    if (count < 2) return;
+
+    // 复制第一张到末尾，实现无缝循环
+    var firstClone = imgs[0].cloneNode(true);
+    carousel.appendChild(firstClone);
+
+    var index = 0;
+    var interval = 3000; // 每张停留 3 秒
+
+    // 初始化宽度：每张图占 1/(count+1)
+    var total = count + 1;
+    carousel.style.width = total * 100 + '%';
+    carousel.querySelectorAll('img').forEach(function (img) {
+      img.style.flex = '0 0 ' + (100 / total) + '%';
+    });
+
+    function goTo(i) {
+      carousel.style.transition = 'transform 0.6s ease-in-out';
+      carousel.style.transform = 'translateX(-' + (i * (100 / total)) + '%)';
+    }
+
+    function next() {
+      index++;
+      goTo(index);
+      if (index >= count) {
+        // 到达克隆的第一张，动画结束后瞬间跳回真正的第一张
+        setTimeout(function () {
+          carousel.style.transition = 'none';
+          index = 0;
+          carousel.style.transform = 'translateX(0)';
+        }, 650);
+      }
+    }
+
+    var timer = setInterval(next, interval);
+
+    // 页面不可见时暂停，可见时恢复（每个轮播独立控制）
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) clearInterval(timer);
+      else timer = setInterval(next, interval);
+    });
   });
 })();
 </script>
